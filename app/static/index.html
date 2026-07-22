@@ -7,9 +7,95 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">HaloTrace</p>
+        <h1>Threat Monitoring Dashboard</h1>
+      </div>
+      <form id="uploadForm" class="upload-form">
+        <input id="fileInput" type="file" accept=".log,.txt,text/plain" />
+        <button type="submit">Upload log</button>
+      </form>
+    </header>
+
     <main class="shell">
-      <h1>HaloTrace</h1>
-      <p>Defensive network threat-detection and incident-response platform for analyzing Linux authentication logs and security events.</p>
+      <section class="summary-grid" aria-label="Summary">
+        <article class="summary-card"><span>Open incidents</span><strong id="openCount">0</strong></article>
+        <article class="summary-card"><span>Recent alerts</span><strong id="alertCount">0</strong></article>
+        <article class="summary-card"><span>High severity</span><strong id="highCount">0</strong></article>
+        <article class="summary-card"><span>Sources</span><strong id="sourceCount">0</strong></article>
+      </section>
+
+      <section class="ingest-panel">
+        <label for="logText">Submit lab authentication log text</label>
+        <textarea id="logText" rows="6" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="submitText" type="button">Submit text</button>
+          <span id="ingestStatus" role="status"></span>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Filters">
+        <input id="searchInput" type="search" placeholder="Search IPs, hosts, explanations" />
+        <select id="severityFilter" aria-label="Severity filter">
+          <option value="">All severities</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="statusFilter" aria-label="Incident status filter">
+          <option value="">All statuses</option>
+          <option value="open">Open</option>
+          <option value="investigating">Investigating</option>
+          <option value="resolved">Resolved</option>
+          <option value="false_positive">False positive</option>
+        </select>
+        <button id="refreshButton" type="button">Refresh</button>
+      </section>
+
+      <section class="workspace">
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Recent Alerts</h2>
+            <span id="alertState" class="state">Loading</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Severity</th><th>Type</th><th>Source</th><th>Users</th><th>Last seen</th></tr>
+              </thead>
+              <tbody id="alertRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Incidents</h2>
+            <span id="incidentState" class="state">Loading</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Status</th><th>Severity</th><th>Title</th><th>Source</th><th>Updated</th></tr>
+              </thead>
+              <tbody id="incidentRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="details-grid">
+        <article class="panel">
+          <div class="panel-heading"><h2>Alert Details</h2></div>
+          <div id="alertDetails" class="details empty">Select an alert to review evidence.</div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><h2>Incident Timeline</h2></div>
+          <div id="incidentDetails" class="details empty">Select an incident to review status history and notes.</div>
+        </article>
+      </section>
     </main>
     <script src="/app.js"></script>
   </body>
