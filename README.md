@@ -192,4 +192,7 @@ HaloTrace is for authorized defensive labs, education, and analysis of logs you 
 
 ## Screenshots
 
-Screenshots will be added after the first polished demo run.
+Threat monitoring dashboard after ingesting the sample authentication log — a
+brute-force and a password-spray alert, each correlated into an open incident:
+
+![HaloTrace threat monitoring dashboard](docs/dashboard.png)
