@@ -3,14 +3,14 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from app.detection.scoring import score_brute_force
-from app.models import AlertType, EventOutcome
+from app.models import AlertType, EventOutcome, Severity
 from app.parsers.auth_log import ParsedAuthEvent
 
 
 @dataclass(frozen=True)
 class CandidateAlert:
     alert_type: AlertType
-    severity: str
+    severity: Severity
     confidence: float
     source_ip: str
     target_hostname: str | None
@@ -69,7 +69,7 @@ def detect_brute_force(
         alerts.append(
             CandidateAlert(
                 alert_type=AlertType.brute_force,
-                severity=severity.value,
+                severity=severity,
                 confidence=confidence,
                 source_ip=event.source_ip,
                 target_hostname=event.hostname,

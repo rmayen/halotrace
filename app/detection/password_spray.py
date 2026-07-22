@@ -37,7 +37,7 @@ def detect_password_spray(
         alerts.append(
             CandidateAlert(
                 alert_type=AlertType.password_spray,
-                severity=severity.value,
+                severity=severity,
                 confidence=confidence,
                 source_ip=event.source_ip,
                 target_hostname=event.hostname,

@@ -14,7 +14,7 @@ def max_severity(values: list[Severity]) -> Severity:
 
 def score_brute_force(event_count: int, unique_users: int, window_seconds: int) -> tuple[Severity, float]:
     concentration = event_count / max(window_seconds / 60, 1)
-    confidence = 0.45 + min(event_count, 20) * 0.02 + min(concentration, 10) * 0.025
+    confidence = 0.5 + min(event_count, 20) * 0.02 + min(concentration, 10) * 0.025
     if unique_users > 1:
         confidence += 0.05
     confidence = min(round(confidence, 2), 0.99)

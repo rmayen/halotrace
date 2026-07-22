@@ -1,3 +1,6 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -18,21 +21,24 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         return response
 
 
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    init_db()
+    yield
+
+
 def create_app() -> FastAPI:
     app = FastAPI(
         title="HaloTrace",
         description="Defensive network threat-detection and incident-response platform for analyzing Linux authentication logs and security events.",
         version="0.1.0",
+        lifespan=lifespan,
     )
     app.add_middleware(SecurityHeadersMiddleware)
 
     @app.exception_handler(Exception)
     async def safe_exception_handler(request: Request, exc: Exception) -> JSONResponse:
         return JSONResponse(status_code=500, content={"detail": "Internal server error."})
-
-    @app.on_event("startup")
-    def on_startup() -> None:
-        init_db()
 
     app.include_router(health.router)
     app.include_router(ingestion.router)

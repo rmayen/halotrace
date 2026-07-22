@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 
 from app.config import Settings
 from app.detection.engine import detect_alerts
-from app.models import AlertType, EventOutcome
+from app.models import AlertType, EventOutcome, Severity
 from app.parsers.auth_log import ParsedAuthEvent
 
 
@@ -27,7 +27,7 @@ def test_detects_brute_force() -> None:
 
     assert len(alerts) == 1
     assert alerts[0].alert_type == AlertType.brute_force
-    assert alerts[0].severity == "medium"
+    assert alerts[0].severity == Severity.medium
     assert alerts[0].confidence >= 0.6
 
 
